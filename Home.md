@@ -2,36 +2,36 @@
 
 ## The NodeBot Server is a NodeJS module that runs in the Node environment.
 
-NodeBot Server acts as a small Web Server and "serves" your UI Web Application to control your NodeBot (any MCU based device), such as a robot or CNC machine.  The web app it serves is the specific device's user interface, e.g. Motion Controller.
+**NodeBot Server** acts as a small Web Server and "serves" your UI Web Application to control your NodeBot (any MCU based device), such as a robot or CNC machine.  The web app it serves is the specific device's user interface, e.g. Motion Controller.
   
-NodeBot Server also acts as a WebSocket server.  It provides bidirectional communication by websocket between the device's user interface app and any number of MCU boards running their firmware.  It communicates with the MCU boards by individual serial port.
+**NodeBot Server** also acts as a WebSocket server.  It provides bidirectional communication by websocket between the device's user interface app and any number of MCU boards running their firmware.  It communicates with the MCU boards by individual serial port.
   
 In Windows, to open more than the default number of serial ports (4), you must increase the threadpool size by setting the following environment variable:
   
   UV_THREADPOOL_SIZE=32
     
-This module is executed by running the NodeBot Server from the NodeBot_Server folder:
+This module is executed by running the **NodeBot Server** from the NodeBot_Server folder:
   
   > node NodeBotServer.js
     
-NodeBotServer starts by reading the 'portConfigs.json' file and opens all serial ports that are configured.  The format of the 'portConfigs.json' file is an array of serial port settings (JSON objects).  For example:
+The **NodeBot Server** starts by reading the 'portConfigs.json' file and opens all serial ports that are configured.  The format of the 'portConfigs.json' file is an array of serial port settings (JSON objects).  For example:
 
-`  [`     
-    `{`     
-      `"deviceName"   : "Robot Motor 1",    - your own text name for the device`     
-      `"portName"     : "COM5",             - OS port name (COMn in Windows)`      
-      `"portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity`      
-      `"serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer`     
-    `},`    
-    `{`     
-      `"deviceName"   : "Robot Motor 2",`      
-      `"portName"     : "COM6",`      
-      `"portSettings" : "57600|8|1|none",`     
-      `"serialPort"   : "undefined"`     
-    `},`     
-    `:`     
-    `:`     
-  `]`     
+  [
+    {
+      "deviceName"   : "Robot Motor 1",    - your own text name for the device
+      "portName"     : "COM5",             - OS port name (COMn in Windows)
+      "portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity
+      "serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer
+    },
+    {
+      "deviceName"   : "Robot Motor 2",
+      "portName"     : "COM6",
+      "portSettings" : "57600|8|1|none",
+      "serialPort"   : "undefined"
+    },
+    :
+    :
+  ]
 
 The newline character '\n' is used for serial message delimiting.
   
@@ -83,7 +83,7 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
     File|contents               - Contents of file from GetFile    
                                    
 ## Architecture:    
-     
+
   ┌────────────────────────────────────────────────┐
   │NodeBot_Client                                  │
   │                                                │
@@ -127,4 +127,3 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
   │      :       │ │      :       │ │      :       │ │
   │              │ │              │ │              │ │
   └──────────────┘ └──────────────┘ └──────────────┘ └────
-  
