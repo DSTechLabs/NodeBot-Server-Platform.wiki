@@ -16,22 +16,22 @@ This module is executed by running the NodeBot Server from the NodeBot_Server fo
     
 NodeBotServer starts by reading the 'portConfigs.json' file and opens all serial ports that are configured.  The format of the 'portConfigs.json' file is an array of serial port settings (JSON objects).  For example:
 
-`  [`
-    `{`
-      `"deviceName"   : "Robot Motor 1",    - your own text name for the device`
-      `"portName"     : "COM5",             - OS port name (COMn in Windows)`
-      `"portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity`
-      `"serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer`
-    `},`
-    `{`
-      `"deviceName"   : "Robot Motor 2",`
-      `"portName"     : "COM6",`
-      `"portSettings" : "57600|8|1|none",`
-      `"serialPort"   : "undefined"`
-    `},`
-    `:`
-    `:`
-  `]`
+`  [`     
+    `{`     
+      `"deviceName"   : "Robot Motor 1",    - your own text name for the device`     
+      `"portName"     : "COM5",             - OS port name (COMn in Windows)`      
+      `"portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity`      
+      `"serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer`     
+    `},`    
+    `{`     
+      `"deviceName"   : "Robot Motor 2",`      
+      `"portName"     : "COM6",`      
+      `"portSettings" : "57600|8|1|none",`     
+      `"serialPort"   : "undefined"`     
+    `},`     
+    `:`     
+    `:`     
+  `]`     
 
 The newline character '\n' is used for serial message delimiting.
   
@@ -62,28 +62,28 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
     
   id|message
     
-  where _id_ is a zero-based device id (one or more digits):
-    0 = first device (serial port) in 'portConfigs.json'
-    1 = second device
-    2 = third device
-       :
+  where _id_ is a zero-based device id (one or more digits):     
+    0 = first device (serial port) in 'portConfigs.json'     
+    1 = second device      
+    2 = third device     
+       :     
 
 ## Other messages from the client app to the NodeBot Server:
 
-    Broadcast|message      - Broadcast the firmware <message> to all devices
-    GetFileList|path       - Get a list of files in NodeBot_Client\<path>
-    GetFile|path           - Get the contents of the file at NodeBot_Client\<path>
-    PutFile|path|contents  - Put (write) <contents> to NodeBot_Client\<path>
-                             (use '|' to delimit lines in <contents>)
+    Broadcast|message      - Broadcast the firmware <message> to all devices     
+    GetFileList|path       - Get a list of files in NodeBot_Client\<path>     
+    GetFile|path           - Get the contents of the file at NodeBot_Client\<path>     
+    PutFile|path|contents  - Put (write) <contents> to NodeBot_Client\<path>     
+                             (use '|' to delimit lines in <contents>)    
                              
 ## Messages from the NodeBot Server to the client app:
 
-    id|message                  - Firmware <message> from device <id>
-    FileList|fname1|fname2|...  - List of files from GetFileList
-    File|contents               - Contents of file from GetFile
+    id|message                  - Firmware <message> from device <id>     
+    FileList|fname1|fname2|...  - List of files from GetFileList     
+    File|contents               - Contents of file from GetFile    
                                    
-## Architecture:
-
+## Architecture:    
+     
   ┌────────────────────────────────────────────────┐
   │NodeBot_Client                                  │
   │                                                │
