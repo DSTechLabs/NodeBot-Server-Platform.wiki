@@ -16,22 +16,22 @@ This module is executed by running the NodeBot Server from the NodeBot_Server fo
     
 NodeBotServer starts by reading the 'portConfigs.json' file and opens all serial ports that are configured.  The format of the 'portConfigs.json' file is an array of serial port settings (JSON objects).  For example:
 
-  [
-    {
-      "deviceName"   : "Robot Motor 1",    - your own text name for the device
-      "portName"     : "COM5",             - OS port name (COMn in Windows)
-      "portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity
-      "serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer
-    },
-    {
-      "deviceName"   : "Robot Motor 2",
-      "portName"     : "COM6",
-      "portSettings" : "57600|8|1|none",
-      "serialPort"   : "undefined"
-    },
-    :
-    :
-  ]
+`  [`
+    `{`
+      `"deviceName"   : "Robot Motor 1",    - your own text name for the device`
+      `"portName"     : "COM5",             - OS port name (COMn in Windows)`
+      `"portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity`
+      `"serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer`
+    `},`
+    `{`
+      `"deviceName"   : "Robot Motor 2",`
+      `"portName"     : "COM6",`
+      `"portSettings" : "57600|8|1|none",`
+      `"serialPort"   : "undefined"`
+    `},`
+    `:`
+    `:`
+  `]`
 
 The newline character '\n' is used for serial message delimiting.
   
@@ -60,9 +60,9 @@ The newline character '\n' is used for serial message delimiting.
 
 Firmware messages begin with one or more digits (Device ID) to indicate which board to communicate with.
     
-  id|message  - send <message> to device <id>
+  id|message
     
-  where <id> is a zero-based device id (one or more digits):
+  where _id_ is a zero-based device id (one or more digits):
     0 = first device (serial port) in 'portConfigs.json'
     1 = second device
     2 = third device
