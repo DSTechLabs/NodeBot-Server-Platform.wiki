@@ -71,10 +71,9 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
 ## Other messages from the client app to the NodeBot Server:
 
     Broadcast|message      - Broadcast the firmware <message> to all devices     
-    GetFileList|path       - Get a list of files in NodeBot_Client\<path>     
+    GetFileList|path|ext   - Get a list of files in NodeBot_Client\<path> with extension <ext>    
     GetFile|path           - Get the contents of the file at NodeBot_Client\<path>     
     PutFile|path|contents  - Put (write) <contents> to NodeBot_Client\<path>     
-                             (use '|' to delimit lines in <contents>)    
                              
 ## Messages from the NodeBot Server to the client app:
 
@@ -84,46 +83,46 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
                                    
 ## Architecture:    
 
-  ┌────────────────────────────────────────────────┐
-  │NodeBot_Client                                  │
-  │                                                │
-  │         W E B   A P P L I C A T I O N          │
-  │           (NodeBot User Interface)             │
-  │                                                │
-  │        HTML5/CSS3/Javascript/jQuery/...        │
-  │                                                │
-  └────────╥─────────────────────╥─────────────────┘
-           ║                     ║
-           ║ HTTP                ║ Websocket
-           ║ Pages               ║ Messages
-           ║                     ║
-  ┌────────╨─────────────────────╨─────────────────┐
-  │NodeBot_Server                                  │
-  │                                                │
-  │          N O D E B O T   S E R V E R           ╞════════╗
-  │                                                │        ║
-  │    ∙ HTTP Server for Web App above             │ ┌──────╨──────┐
-  │      using Express                             │ │             │
-  │                                                │ │ portConfigs │
-  │    ∙ Websocket Server for Web App above        │ │    .json    │
-  │      using Socket.io                           │ │             │
-  │                                                │ │  loaded at  │
-  │    ∙ Serial Port Connections to multiple       │ │   startup   │
-  │      MCU Boards below using node-serialport    │ └─────────────┘
-  │                                                │
-  └──────╥────────────────╥────────────────╥───────┘
-         ║                ╨                ║
-         ║           Serial Port           ║
-         ║          Communications         ║
-         ║                ╥                ║
-  ┌──────╨───────┐ ┌──────╨───────┐ ┌──────╨───────┐ ┌────
-  │              │ │              │ │              │ │
-  │    M C U     │ │    M C U     │ │    M C U     │ │
-  │  B O A R D   │ │  B O A R D   │ │  B O A R D   │ │
-  │              │ │              │ │              │ │
-  │   Arduino    │ │   Arduino    │ │   Arduino    │ │∙∙∙
-  │ Beagleboard  │ │ Beagleboard  │ │ Beagleboard  │ │
-  │ Raspberry Pi │ │ Raspberry Pi │ │ Raspberry Pi │ │
-  │      :       │ │      :       │ │      :       │ │
-  │              │ │              │ │              │ │
-  └──────────────┘ └──────────────┘ └──────────────┘ └────
+    ┌────────────────────────────────────────────────┐    
+    │NodeBot_Client                                  │    
+    │                                                │    
+    │         W E B   A P P L I C A T I O N          │    
+    │           (NodeBot User Interface)             │    
+    │                                                │    
+    │        HTML5/CSS3/Javascript/jQuery/...        │    
+    │                                                │    
+    └────────╥─────────────────────╥─────────────────┘    
+             ║                     ║    
+             ║ HTTP                ║ Websocket    
+             ║ Pages               ║ Messages    
+             ║                     ║    
+    ┌────────╨─────────────────────╨─────────────────┐    
+    │NodeBot_Server                                  │    
+    │                                                │    
+    │          N O D E B O T   S E R V E R           ╞════════╗    
+    │                                                │        ║    
+    │    ∙ HTTP Server for Web App above             │ ┌──────╨──────┐    
+    │      using Express                             │ │             │    
+    │                                                │ │ portConfigs │    
+    │    ∙ Websocket Server for Web App above        │ │    .json    │    
+    │      using Socket.io                           │ │             │    
+    │                                                │ │  loaded at  │    
+    │    ∙ Serial Port Connections to multiple       │ │   startup   │    
+    │      MCU Boards below using node-serialport    │ └─────────────┘    
+    │                                                │    
+    └──────╥────────────────╥────────────────╥───────┘    
+           ║                ╨                ║    
+           ║           Serial Port           ║    
+           ║          Communications         ║    
+           ║                ╥                ║    
+    ┌──────╨───────┐ ┌──────╨───────┐ ┌──────╨───────┐ ┌────    
+    │              │ │              │ │              │ │    
+    │    M C U     │ │    M C U     │ │    M C U     │ │    
+    │  B O A R D   │ │  B O A R D   │ │  B O A R D   │ │    
+    │              │ │              │ │              │ │    
+    │   Arduino    │ │   Arduino    │ │   Arduino    │ │∙∙∙    
+    │ Beagleboard  │ │ Beagleboard  │ │ Beagleboard  │ │    
+    │ Raspberry Pi │ │ Raspberry Pi │ │ Raspberry Pi │ │    
+    │      :       │ │      :       │ │      :       │ │    
+    │              │ │              │ │              │ │    
+    └──────────────┘ └──────────────┘ └──────────────┘ └────    
