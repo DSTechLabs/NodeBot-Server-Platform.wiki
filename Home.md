@@ -1,6 +1,8 @@
 # Welcome to the NodeBot-Server-Platform wiki!
 
-## The NodeBot Server is a NodeJS module that runs in the Node environment.
+## The NodeBot Server is a NodeJS module that runs in the Node environment.  It lets you control multiple MCU boards (robot, CNC machine, telescope, whatever) through a website that runs on any browser.
+
+![NodeBot Platform](http://dstechlabs.com/CodeLab/NodeBotPlatform.png)
 
 **NodeBot Server** acts as a small Web Server and "serves" your UI Web Application to control your NodeBot (any MCU based device), such as a robot or CNC machine.  The web app it serves is the specific device's user interface, e.g. Motion Controller.
   
