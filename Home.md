@@ -16,22 +16,22 @@ This module is executed by running the **NodeBot Server** from the NodeBot_Serve
     
 The **NodeBot Server** starts by reading the 'portConfigs.json' file and opens all serial ports that are configured.  The format of the 'portConfigs.json' file is an array of serial port settings (JSON objects).  For example:
 
-  [   
-    {   
-      "deviceName"   : "Robot Motor 1",    - your own text name for the device   
-      "portName"     : "COM5",             - OS port name (COMn in Windows)   
-      "portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity   
-      "serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer   
-    },   
-    {   
-      "deviceName"   : "Robot Motor 2",   
-      "portName"     : "COM6",   
-      "portSettings" : "57600|8|1|none",   
-      "serialPort"   : "undefined"   
-    },   
-    :   
-    :   
-  ]   
+    [   
+      {   
+        "deviceName"   : "Robot Motor 1",    - your own text name for the device   
+        "portName"     : "COM5",             - OS port name (COMn in Windows)   
+        "portSettings" : "57600|8|1|none",   - baud rate, data bits, stop bits, parity   
+        "serialPort"   : "undefined"         - leave as is, it is set and used by NodeBotServer   
+      },   
+      {   
+        "deviceName"   : "Robot Motor 2",   
+        "portName"     : "COM6",   
+        "portSettings" : "57600|8|1|none",   
+        "serialPort"   : "undefined"   
+      },       
+      :       
+      :       
+    ]   
 
 The newline character '\n' is used for serial message delimiting.
   
@@ -126,3 +126,5 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
     │      :       │ │      :       │ │      :       │ │    
     │              │ │              │ │              │ │    
     └──────────────┘ └──────────────┘ └──────────────┘ └────    
+
+Example coming soon ...    
