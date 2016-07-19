@@ -130,4 +130,3 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
     │              │ │              │ │              │ │    
     └──────────────┘ └──────────────┘ └──────────────┘ └────    
 
-Example coming soon ...    
