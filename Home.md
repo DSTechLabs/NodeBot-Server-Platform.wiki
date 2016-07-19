@@ -49,7 +49,7 @@ The newline character '\n' is used for serial message delimiting.
       │
       └── NodeBot_Server             - Parent folder of the NodeBot Server
             │
-            ├── NodeBotServer.js     - this file
+            ├── NodeBotServer.js     - run this Node program to run the Server
             ├── package.json         - required for this module
             ├── portConfigs.json     - serial port configs for your MCU boards
             └── node_modules         - required node modules
@@ -69,6 +69,7 @@ Firmware messages begin with one or more digits (Device ID) to indicate which bo
     1 = second device      
     2 = third device     
        :     
+  Use the vertical bar character (below the Backspace key) to separate the id and the firmware message.
 
 ## Other messages from the client app to the NodeBot Server:
 
